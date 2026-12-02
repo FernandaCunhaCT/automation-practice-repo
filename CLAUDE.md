@@ -4,6 +4,11 @@ A local practice website for learning test automation with Playwright. The main 
 **beginner with no coding experience**: explain things in plain language, keep tests simple and readable,
 and add short comments to tests that explain *why*, not just *what*.
 
+## Setup and starting the site
+- To install everything on macOS or Linux, follow `.claude/skills/setup/SKILL.md` (the user can type `/setup`).
+  Use it whenever the user asks to install or set up the project, or when `node`, `node_modules` or the browsers are missing.
+- To start, restart or stop the site, follow `.claude/skills/start-server/SKILL.md` (`/start-server`).
+
 ## Commands
 - `npm start` – start the site at http://localhost:4400 (`PORT=xxxx npm start` for another port)
 - `npm test` – all Playwright tests in Chromium, Firefox, WebKit (Playwright starts the site itself)

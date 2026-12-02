@@ -8,7 +8,29 @@ It works the same on **macOS** and **Linux**.
 
 ---
 
-## 1. One-time setup
+## ⚡ Quick start: let Claude Code set it up for you
+
+1. **Install Claude Code**: the desktop app from <https://claude.ai/download>, or the terminal version
+   from <https://claude.com/claude-code>.
+2. **Get this project on your computer**, either way:
+   - **Easiest:** on the GitHub page of this repository click **Code → Download ZIP**, then unzip it
+     (for example into your `Documents` folder).
+   - **With git:** `git clone https://github.com/ctdouglaspereira/automation-practice-repo.git`
+3. **Open the project folder in Claude Code**: in the desktop app choose the folder when starting a session,
+   or in a terminal `cd` into the folder and run `claude`.
+4. **Type `/setup`** and press Enter.
+
+Claude checks your computer and installs whatever is missing: Node.js, the project packages and the
+test browsers. Then it checks everything works and starts the site. If it needs your computer password,
+it shows you the command to run yourself. Claude never asks for your password.
+
+Later, type **`/start-server`** whenever you want to start the site again.
+
+Prefer to do it by hand? Follow the steps below.
+
+---
+
+## 1. One-time setup (by hand)
 
 ### Install Node.js 24
 
