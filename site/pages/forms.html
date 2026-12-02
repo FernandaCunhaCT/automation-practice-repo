@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/forms.css">
+</head>
+<body data-page="forms">
+  <header id="app-header"></header>
+  <main class="container">
+    <h1>Forms Playground</h1>
+    <p class="page-intro">
+      Practice filling in every common kind of input: text, selects, radio buttons, checkboxes, a slider,
+      a file picker and more. Try submitting empty to see validation errors, then submit correctly to see the result.
+    </p>
+
+    <div class="card form-card">
+      <form id="registration-form" data-testid="registration-form" novalidate aria-labelledby="registration-title">
+        <h2 id="registration-title">Registration</h2>
+
+        <div class="alert alert-error hidden" role="alert" data-testid="form-error-summary"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Full name *</label>
+            <input type="text" id="fullName" name="fullName" required autocomplete="name" data-testid="full-name-input">
+            <div class="field-error" id="fullName-error" data-testid="full-name-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required autocomplete="email" data-testid="email-input">
+            <div class="field-error" id="email-error" data-testid="email-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" data-testid="password-input"
+              aria-describedby="password-strength">
+            <div class="strength" id="password-strength" data-testid="password-strength" aria-live="polite">
+              Strength: <span data-testid="password-strength-value">–</span>
+            </div>
+            <div class="muted hint">Strong = 8+ characters with upper &amp; lower case letters, a number and a symbol.</div>
+            <div class="field-error" id="password-error" data-testid="password-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" pattern="\+?[0-9 \(\)\-]{7,20}" placeholder="+1 555 123 4567"
+              autocomplete="tel" data-testid="phone-input">
+            <div class="field-error" id="phone-error" data-testid="phone-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="18" max="120" data-testid="age-input">
+            <div class="field-error" id="age-error" data-testid="age-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="dateOfBirth">Date of birth</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" data-testid="date-of-birth-input">
+            <div class="field-error" id="dateOfBirth-error" data-testid="date-of-birth-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country" data-testid="country-select">
+              <option value="">Choose a country</option>
+              <option value="us">United States</option>
+              <option value="ca">Canada</option>
+              <option value="br">Brazil</option>
+              <option value="uk">United Kingdom</option>
+              <option value="de">Germany</option>
+              <option value="jp">Japan</option>
+            </select>
+            <div class="field-error" id="country-error" data-testid="country-error"></div>
+          </div>
+
+          <div class="field">
+            <label for="interests">Interests <span class="muted">(hold Ctrl / Cmd to pick several)</span></label>
+            <select id="interests" name="interests" multiple size="5" data-testid="interests-select">
+              <option value="music">Music</option>
+              <option value="sports">Sports</option>
+              <option value="travel">Travel</option>
+              <option value="reading">Reading</option>
+              <option value="gaming">Gaming</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset data-testid="contact-method-group">
+          <legend>Favorite contact method</legend>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="contactMethod" value="email" checked data-testid="contact-email"> Email</label>
+            <label class="choice"><input type="radio" name="contactMethod" value="phone" data-testid="contact-phone"> Phone</label>
+            <label class="choice"><input type="radio" name="contactMethod" value="sms" data-testid="contact-sms"> SMS</label>
+          </div>
+        </fieldset>
+
+        <fieldset data-testid="skills-group">
+          <legend>Skills</legend>
+          <div class="choice-group">
+            <label class="choice"><input type="checkbox" name="skills" value="HTML" data-testid="skill-html"> HTML</label>
+            <label class="choice"><input type="checkbox" name="skills" value="CSS" data-testid="skill-css"> CSS</label>
+            <label class="choice"><input type="checkbox" name="skills" value="JavaScript" data-testid="skill-javascript"> JavaScript</label>
+            <label class="choice"><input type="checkbox" name="skills" value="Testing" data-testid="skill-testing"> Testing</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="experience">Experience level: <output id="experience-value" for="experience" data-testid="experience-value">5</output> / 10</label>
+          <input type="range" id="experience" name="experience" min="0" max="10" step="1" value="5" data-testid="experience-slider">
+        </div>
+
+        <div class="field">
+          <label for="bio">Bio</label>
+          <!-- no data-testid on purpose: practice role/label locators -->
+          <textarea id="bio" name="bio" rows="4" maxlength="200" placeholder="Tell us a little about yourself"
+            aria-describedby="bio-counter"></textarea>
+          <div class="muted counter" id="bio-counter" data-testid="bio-counter" aria-live="polite">0 / 200</div>
+        </div>
+
+        <div class="field">
+          <label for="profilePicture">Profile picture</label>
+          <input type="file" id="profilePicture" name="profilePicture" accept="image/*" data-testid="profile-picture-input">
+          <div class="muted" data-testid="file-info">No file selected</div>
+        </div>
+
+        <div class="field">
+          <label for="referralCode">Referral code <span class="muted">(read-only)</span></label>
+          <input type="text" id="referralCode" name="referralCode" value="PLAY-2026" readonly data-testid="referral-code-input">
+        </div>
+
+        <div class="field">
+          <label for="membership">Membership <span class="muted">(disabled)</span></label>
+          <input type="text" id="membership" name="membership" value="Free plan" disabled data-testid="membership-input">
+        </div>
+
+        <input type="hidden" id="formSource" name="formSource" value="forms-playground" data-testid="hidden-source-input">
+
+        <div class="field">
+          <label class="choice"><input type="checkbox" id="terms" name="terms" required data-testid="terms-checkbox"> I accept the terms and conditions *</label>
+          <div class="field-error" id="terms-error" data-testid="terms-error"></div>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn btn-primary" data-testid="submit-button">Submit</button>
+          <!-- no data-testid on purpose: practice role/label locators -->
+          <button type="reset" class="btn">Reset</button>
+        </div>
+      </form>
+
+      <section class="hidden" data-testid="result-panel" aria-labelledby="result-title">
+        <div class="alert alert-success" role="status">
+          <h2 id="result-title">Submission received</h2>
+          <p>Your submission id is <strong data-testid="submission-id"></strong>.</p>
+        </div>
+        <div class="table-wrap">
+          <table data-testid="result-table">
+            <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="row" style="margin-top: 16px;">
+          <button type="button" class="btn btn-primary" data-testid="fill-again-button">Fill the form again</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/forms.js"></script>
+</body>
+</html>

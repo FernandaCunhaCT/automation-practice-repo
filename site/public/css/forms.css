@@ -1,0 +1,12 @@
+/* Forms Playground extras. */
+.form-card { max-width: 820px; }
+.strength { font-size: 0.85rem; color: var(--muted); }
+.strength-weak { color: var(--danger); font-weight: 600; }
+.strength-medium { color: var(--warning); font-weight: 600; }
+.strength-strong { color: var(--success); font-weight: 600; }
+.counter { font-size: 0.85rem; text-align: right; }
+input[type="range"] { width: 100%; }
+select[multiple] { min-height: 110px; }
+input[readonly] { background: var(--surface-2); }
+.hint { font-size: 0.8rem; }
+input:disabled { background: var(--surface-2); opacity: 0.6; cursor: not-allowed; }

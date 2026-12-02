@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the frame · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>body { padding: 12px; background: var(--surface); }</style>
+</head>
+<body>
+  <h2>Hello from inside the iframe</h2>
+  <p class="muted">To reach these elements, your test first has to step into the frame.</p>
+  <form id="frame-form" class="row" data-testid="frame-form">
+    <label for="frame-name">Your name</label>
+    <input type="text" id="frame-name" data-testid="frame-name-input">
+    <button type="submit" class="btn btn-primary" data-testid="frame-greet-button">Say hello</button>
+  </form>
+  <p data-testid="frame-greeting" aria-live="polite" style="margin-top: 12px;"></p>
+  <script>
+    document.getElementById('frame-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var name = document.getElementById('frame-name').value.trim() || 'stranger';
+      document.querySelector('[data-testid="frame-greeting"]').textContent = 'Hello, ' + name + '!';
+    });
+  </script>
+</body>
+</html>

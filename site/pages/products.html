@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/shop.css">
+</head>
+<body data-page="products">
+  <header id="app-header"></header>
+  <main class="container">
+    <h1>Products</h1>
+    <p class="page-intro">
+      Practice searching, filtering, sorting and paging through a table, then add products to your cart.
+      Tip: the filters are saved in the address bar, so you can open a link like
+      <code>/products?category=Books</code> directly in a test.
+    </p>
+
+    <section class="card" aria-label="Filters">
+      <div class="filters">
+        <div class="field">
+          <label for="product-search">Search products</label>
+          <input type="search" id="product-search" data-testid="product-search" placeholder="Type a product name…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" data-testid="category-filter">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="page-size">Page size</label>
+          <!-- no data-testid on purpose: practice role/label locators -->
+          <select id="page-size">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <div class="field filters-actions">
+          <!-- no data-testid on purpose: practice role/label locators -->
+          <button type="button" class="btn" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+      <p class="muted result-count" data-testid="result-count" aria-live="polite">Loading products…</p>
+    </section>
+
+    <div class="table-wrap card">
+      <table data-testid="products-table">
+        <caption class="visually-hidden">Products</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-sort="name" aria-sort="none"><button type="button" data-testid="sort-name">Name <span class="sort-icon" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="category" aria-sort="none"><button type="button" data-testid="sort-category">Category <span class="sort-icon" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="price" aria-sort="none"><button type="button" data-testid="sort-price">Price <span class="sort-icon" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="stock" aria-sort="none"><button type="button" data-testid="sort-stock">Stock <span class="sort-icon" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="rating" aria-sort="none"><button type="button" data-testid="sort-rating">Rating <span class="sort-icon" aria-hidden="true"></span></button></th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody data-testid="products-body"></tbody>
+      </table>
+      <p class="empty-state hidden" data-testid="products-empty">No products match your search.</p>
+    </div>
+
+    <nav class="pagination" aria-label="Pagination" data-testid="pagination"></nav>
+  </main>
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

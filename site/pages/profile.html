@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile &amp; Settings · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body data-page="profile">
+  <header id="app-header"></header>
+  <main class="container">
+    <h1>Profile &amp; Settings</h1>
+    <p class="page-intro">
+      Practice editing a form, uploading a file, toggling a switch, changing a password and
+      confirming a dangerous action in a custom modal.
+    </p>
+
+    <div class="grid-2">
+      <!-- ---------- Profile details ---------- -->
+      <section class="card" aria-labelledby="details-heading" data-testid="profile-details-card">
+        <h2 id="details-heading">Profile details</h2>
+        <form id="profile-form" data-testid="profile-form" novalidate>
+          <div class="field">
+            <label for="profile-username">Username</label>
+            <input id="profile-username" type="text" readonly data-testid="profile-username">
+            <span class="muted small">Your username cannot be changed.</span>
+          </div>
+          <div class="field">
+            <label for="profile-name">Full name</label>
+            <input id="profile-name" name="name" type="text" autocomplete="name" data-testid="profile-name">
+          </div>
+          <div class="field">
+            <label for="profile-email">Email</label>
+            <input id="profile-email" name="email" type="email" autocomplete="email" data-testid="profile-email">
+          </div>
+          <div class="field">
+            <label for="profile-phone">Phone</label>
+            <input id="profile-phone" name="phone" type="tel" autocomplete="tel" data-testid="profile-phone">
+          </div>
+          <div class="field">
+            <label for="profile-bio">Bio</label>
+            <textarea id="profile-bio" name="bio" rows="3" maxlength="200" data-testid="profile-bio"
+                      aria-describedby="profile-bio-count"></textarea>
+            <span id="profile-bio-count" class="muted small" data-testid="profile-bio-count">0 / 200</span>
+          </div>
+          <label class="choice newsletter-choice">
+            <input id="profile-newsletter" name="newsletter" type="checkbox" data-testid="profile-newsletter">
+            Send me the monthly newsletter
+          </label>
+          <div class="alert alert-error hidden" role="alert" data-testid="profile-error"></div>
+          <button type="submit" class="btn btn-primary" data-testid="profile-save-button" disabled>Save changes</button>
+        </form>
+      </section>
+
+      <div>
+        <!-- ---------- Avatar ---------- -->
+        <section class="card" aria-labelledby="avatar-heading" data-testid="avatar-card">
+          <h2 id="avatar-heading">Avatar</h2>
+          <div class="avatar-row">
+            <img id="avatar-preview" class="avatar-preview hidden" alt="Your avatar" data-testid="avatar-preview">
+            <div id="avatar-placeholder" class="avatar-placeholder" data-testid="avatar-placeholder" aria-hidden="true">?</div>
+            <div class="field avatar-field">
+              <label for="avatar-input">Upload a picture</label>
+              <input id="avatar-input" type="file" accept="image/*" data-testid="avatar-input">
+              <span class="muted small">Images only, maximum 1 MB.</span>
+            </div>
+          </div>
+          <div class="field-error" role="alert" data-testid="avatar-error"></div>
+          <button type="button" class="btn" data-testid="avatar-remove-button" disabled>Remove avatar</button>
+        </section>
+
+        <!-- ---------- Appearance ---------- -->
+        <section class="card" aria-labelledby="appearance-heading" data-testid="appearance-card">
+          <h2 id="appearance-heading">Appearance</h2>
+          <!-- no data-testid on purpose: practice role/label locators (getByRole('switch', { name: 'Dark mode' })) -->
+          <label class="switch">
+            <input id="dark-mode" type="checkbox" role="switch">
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span>Dark mode</span>
+          </label>
+          <p class="muted small">Saved to your profile, so it stays on across pages and reloads.</p>
+        </section>
+      </div>
+
+      <!-- ---------- Change password ---------- -->
+      <section class="card" aria-labelledby="password-heading" data-testid="password-card">
+        <h2 id="password-heading">Change password</h2>
+        <div class="alert alert-info small" data-testid="password-note">
+          Changing the password changes your login only while the server keeps running.
+          Restarting the server or clicking "Reset all data" on the Dashboard restores the original password.
+        </div>
+        <form id="password-form" data-testid="password-form" novalidate>
+          <div class="field">
+            <label for="current-password">Current password</label>
+            <div class="password-wrap">
+              <input id="current-password" type="password" autocomplete="current-password" data-testid="current-password">
+              <button type="button" class="btn" data-toggle="current-password" aria-label="Show current"
+                      aria-pressed="false" data-testid="toggle-current-password">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="new-password">New password</label>
+            <div class="password-wrap">
+              <input id="new-password" type="password" autocomplete="new-password" data-testid="new-password"
+                     aria-describedby="password-rules">
+              <button type="button" class="btn" data-toggle="new-password" aria-label="Show new"
+                      aria-pressed="false" data-testid="toggle-new-password">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirm-password">Confirm password</label>
+            <div class="password-wrap">
+              <input id="confirm-password" type="password" autocomplete="new-password" data-testid="confirm-password">
+              <button type="button" class="btn" data-toggle="confirm-password" aria-label="Show confirmation"
+                      aria-pressed="false" data-testid="toggle-confirm-password">Show</button>
+            </div>
+          </div>
+          <ul id="password-rules" class="rules" aria-label="Password rules" data-testid="password-rules">
+            <li data-rule="length" data-testid="rule-length" data-met="false">At least 8 characters</li>
+            <li data-rule="match" data-testid="rule-match" data-met="false">New passwords match</li>
+          </ul>
+          <div class="alert hidden" role="alert" data-testid="password-alert"></div>
+          <button type="submit" class="btn btn-primary" data-testid="password-submit">Change password</button>
+        </form>
+      </section>
+
+      <!-- ---------- Danger zone ---------- -->
+      <section class="card danger-card" aria-labelledby="danger-heading" data-testid="danger-card">
+        <h2 id="danger-heading">Danger zone</h2>
+        <p class="muted">Deletes all of your to-dos and empties your cart. Other users are not affected.</p>
+        <button type="button" class="btn btn-danger" data-testid="clear-data-button">Clear my to-dos and cart</button>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop hidden" id="clear-modal" data-testid="clear-data-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+      <h2 id="clear-modal-title">Clear your data?</h2>
+      <p>This removes all of your to-dos and the items in your cart. Type <strong>DELETE</strong> to confirm.</p>
+      <div class="field">
+        <label for="clear-confirm-input">Type DELETE to confirm</label>
+        <input id="clear-confirm-input" type="text" autocomplete="off" data-testid="clear-data-confirm-input">
+      </div>
+      <div class="row">
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-testid="clear-data-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" data-testid="clear-data-confirm" disabled>Yes, clear my data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

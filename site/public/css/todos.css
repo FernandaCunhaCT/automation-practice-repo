@@ -1,0 +1,31 @@
+/* To-Do List page styles. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.todo-card { max-width: 720px; }
+.todo-input-grow { flex: 1; min-width: 0; width: auto; }
+.todo-add .row { flex-wrap: nowrap; }
+
+.todo-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.todo-tabs [role="tab"] {
+  font: inherit; background: none; border: none; color: var(--muted);
+  padding: 8px 14px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.todo-tabs [role="tab"]:hover { color: var(--text); }
+.todo-tabs [role="tab"][aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.todo-tabs [role="tab"]:focus-visible { outline: 2px solid var(--primary); }
+
+.todo-loading { display: flex; align-items: center; gap: 10px; padding: 14px 0; color: var(--muted); }
+.todo-list { list-style: none; margin: 0; padding: 0; }
+.todo-item {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 4px; border-bottom: 1px solid var(--border);
+}
+.todo-item input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+.todo-title { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.todo-item.completed .todo-title { text-decoration: line-through; color: var(--muted); }
+.todo-edit-error { flex-basis: 100%; }
+.todo-edit-error:empty { display: none; }
+.todo-empty { padding: 20px 0; text-align: center; margin: 0; }
+.todo-footer { padding-top: 12px; font-size: 0.9rem; color: var(--muted); }

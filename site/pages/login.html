@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="login">
+  <main class="login-wrap">
+    <div class="card login-card">
+      <h1>🧪 Automation Playground</h1>
+      <p class="page-intro">Log in to start practicing.</p>
+
+      <div id="logout-message" class="alert alert-success hidden" role="status" data-testid="logout-message">
+        You have been logged out.
+      </div>
+      <div id="login-error" class="alert alert-error hidden" role="alert" data-testid="login-error"></div>
+
+      <form id="login-form" novalidate data-testid="login-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username"
+                 placeholder="e.g. standard_user" data-testid="username-input">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password"
+                   placeholder="Your password" data-testid="password-input">
+            <button type="button" class="btn" id="toggle-password" aria-pressed="false"
+                    aria-label="Show password" data-testid="toggle-password">Show</button>
+          </div>
+        </div>
+        <label class="choice" style="margin-bottom: 16px;">
+          <input type="checkbox" id="remember-me" name="rememberMe" data-testid="remember-me">
+          Remember me for 7 days
+        </label>
+        <button type="submit" class="btn btn-primary" id="login-button" style="width: 100%;"
+                data-testid="login-button">Log in</button>
+      </form>
+
+      <!-- Practice accounts. All of these are fake test users. -->
+      <div class="test-users muted" data-testid="test-users">
+        <strong>Practice accounts</strong> (password <code>practice123</code> unless noted):
+        <ul>
+          <li><code>standard_user</code>: a normal user</li>
+          <li><code>locked_user</code>: is locked out, login fails</li>
+          <li><code>slow_user</code>: login takes 3 seconds</li>
+          <li><code>admin</code> / <code>admin123</code>: sees the Admin page</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <script src="/js/login.js"></script>
+</body>
+</html>

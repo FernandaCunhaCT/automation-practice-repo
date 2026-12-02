@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/shop.css">
+</head>
+<body data-page="cart">
+  <header id="app-header"></header>
+  <main class="container">
+    <h1>Your cart</h1>
+    <p class="page-intro">
+      Practice changing quantities, removing items (with a confirmation pop-up) and checking that the totals add up.
+      Tax is 8%, shipping is $5.00 and becomes free when the subtotal is $100 or more.
+    </p>
+
+    <div class="cart-layout">
+      <div>
+        <div class="card hidden" data-testid="cart-empty">
+          <h2>Your cart is empty</h2>
+          <p class="muted">Find something you like on the products page.</p>
+          <a class="btn btn-primary" href="/products" data-testid="empty-cart-products-link">Browse products</a>
+        </div>
+
+        <section class="card table-wrap hidden" aria-label="Cart items" data-testid="cart-content">
+          <table data-testid="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Unit price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Line total</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody data-testid="cart-items"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <aside class="card" aria-labelledby="summary-title" data-testid="cart-summary">
+        <h2 id="summary-title">Order summary</h2>
+        <div class="summary-row"><span>Items</span><span data-testid="summary-items">0</span></div>
+        <div class="summary-row"><span>Subtotal</span><span data-testid="summary-subtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span data-testid="summary-shipping">$0.00</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span data-testid="summary-tax">$0.00</span></div>
+        <div class="summary-row summary-total"><span>Total</span><span data-testid="summary-total">$0.00</span></div>
+        <p class="alert alert-info free-shipping-hint hidden" data-testid="free-shipping-hint"></p>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" data-testid="checkout-button" disabled>Proceed to checkout</button>
+          <!-- no data-testid on purpose: practice role/label locators -->
+          <a class="btn" href="/products">Continue shopping</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-backdrop hidden" data-testid="remove-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="remove-modal-title" aria-describedby="remove-modal-text">
+      <h2 id="remove-modal-title">Remove item?</h2>
+      <p id="remove-modal-text" data-testid="remove-modal-text"></p>
+      <div class="modal-actions">
+        <!-- no data-testid on purpose: practice role/label locators -->
+        <button type="button" class="btn" id="remove-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" data-testid="remove-confirm">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

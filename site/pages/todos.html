@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/todos.css">
+</head>
+<body data-page="todos">
+  <header id="app-header"></header>
+  <main class="container">
+    <h1>To-Do List</h1>
+    <p class="page-intro">
+      Practice creating, completing, editing and deleting items. Try filtering with the tabs,
+      editing inline with the keyboard (Enter / Escape) and checking the "items left" counter.
+    </p>
+
+    <div class="alert alert-info" data-testid="todos-api-info">
+      💡 The same to-dos are available through the API at <code>/api/todos</code>
+      (GET, POST, PUT and DELETE). You can create data with an API request in your test
+      and then check that it shows up on this page, or the other way around.
+    </div>
+
+    <section class="card todo-card" aria-label="To-do list">
+      <form class="todo-add" data-testid="todo-add-form" novalidate>
+        <div class="field">
+          <label for="new-todo">New to-do</label>
+          <div class="row">
+            <input id="new-todo" type="text" placeholder="What needs to be done?"
+                   autocomplete="off" data-testid="todo-input" class="todo-input-grow">
+            <button type="submit" class="btn btn-primary" data-testid="todo-add-button">Add</button>
+          </div>
+          <div class="field-error" id="new-todo-error" role="alert" data-testid="todo-error"></div>
+        </div>
+      </form>
+
+      <!-- no data-testid on purpose: practice role/label locators (getByRole('tab', { name: 'Active' })) -->
+      <div class="todo-tabs" role="tablist" aria-label="Filter to-dos">
+        <button type="button" role="tab" id="tab-all" data-filter="all" aria-selected="true" aria-controls="todo-list">All</button>
+        <button type="button" role="tab" id="tab-active" data-filter="active" aria-selected="false" aria-controls="todo-list">Active</button>
+        <button type="button" role="tab" id="tab-completed" data-filter="completed" aria-selected="false" aria-controls="todo-list">Completed</button>
+      </div>
+
+      <div id="todo-loading" class="todo-loading" data-testid="todo-loading">
+        <span class="spinner" aria-hidden="true"></span> Loading to-dos…
+      </div>
+      <ul id="todo-list" class="todo-list" role="tabpanel" aria-label="To-do items" data-testid="todo-list"></ul>
+      <p id="todo-empty" class="todo-empty muted hidden" data-testid="todo-empty"></p>
+
+      <footer class="todo-footer row">
+        <span data-testid="todo-count">0 items left</span>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-small" data-testid="clear-completed-button" disabled>Clear completed</button>
+      </footer>
+    </section>
+  </main>
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/todos.js"></script>
+</body>
+</html>

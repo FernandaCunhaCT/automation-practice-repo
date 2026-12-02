@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/shop.css">
+</head>
+<body data-page="checkout">
+  <header id="app-header"></header>
+  <main class="container">
+    <h1>Checkout</h1>
+    <p class="page-intro">
+      Practice a multi-step form: fill in each step, check the inline error messages, go back and forth,
+      then place the order and read the order number from the confirmation.
+    </p>
+
+    <p class="muted hidden" data-testid="checkout-loading"><span class="spinner" aria-hidden="true"></span> Loading your cart…</p>
+
+    <div class="card hidden" data-testid="checkout-empty">
+      <h2>Your cart is empty</h2>
+      <p class="muted">Add a product to your cart before checking out.</p>
+      <a class="btn btn-primary" href="/products" data-testid="checkout-empty-products-link">Browse products</a>
+    </div>
+
+    <div class="hidden" data-testid="checkout-wizard">
+      <ol class="steps" aria-label="Checkout steps" data-testid="step-indicator">
+        <li data-step-indicator="1" data-testid="step-indicator-1">1 Shipping</li>
+        <li data-step-indicator="2" data-testid="step-indicator-2">2 Payment</li>
+        <li data-step-indicator="3" data-testid="step-indicator-3">3 Review</li>
+      </ol>
+
+      <form class="card" data-step="1" data-testid="step-shipping" novalidate aria-labelledby="shipping-title">
+        <h2 id="shipping-title">Shipping details</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" data-testid="shipping-full-name" aria-describedby="fullName-error">
+            <span class="field-error" id="fullName-error" data-testid="error-fullName"></span>
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" autocomplete="street-address" data-testid="shipping-address" aria-describedby="address-error">
+            <span class="field-error" id="address-error" data-testid="error-address"></span>
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" autocomplete="address-level2" data-testid="shipping-city" aria-describedby="city-error">
+            <span class="field-error" id="city-error" data-testid="error-city"></span>
+          </div>
+          <div class="field">
+            <label for="zip">ZIP code (5 digits)</label>
+            <input type="text" id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" data-testid="shipping-zip" aria-describedby="zip-error">
+            <span class="field-error" id="zip-error" data-testid="error-zip"></span>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country" data-testid="shipping-country" aria-describedby="country-error">
+              <option value="">Choose a country…</option>
+              <option value="United States">United States</option>
+              <option value="Canada">Canada</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Germany">Germany</option>
+              <option value="Brazil">Brazil</option>
+              <option value="Australia">Australia</option>
+            </select>
+            <span class="field-error" id="country-error" data-testid="error-country"></span>
+          </div>
+        </div>
+        <div class="step-actions">
+          <a class="btn" href="/cart" data-testid="back-to-cart">Back to cart</a>
+          <button type="submit" class="btn btn-primary" data-testid="shipping-next">Next</button>
+        </div>
+      </form>
+
+      <form class="card hidden" data-step="2" data-testid="step-payment" novalidate aria-labelledby="payment-title">
+        <h2 id="payment-title">Payment</h2>
+        <p class="alert alert-info" data-testid="test-data-note">Use fake test data only, e.g. 4242 4242 4242 4242</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cardName">Name on card</label>
+            <input type="text" id="cardName" name="cardName" autocomplete="off" data-testid="card-name" aria-describedby="cardName-error">
+            <span class="field-error" id="cardName-error" data-testid="error-cardName"></span>
+          </div>
+          <div class="field">
+            <label for="cardNumber">Card number</label>
+            <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="1234 5678 9012 3456" data-testid="card-number" aria-describedby="cardNumber-error">
+            <span class="field-error" id="cardNumber-error" data-testid="error-cardNumber"></span>
+          </div>
+          <div class="field">
+            <label for="expiry">Expiry (MM/YY)</label>
+            <input type="text" id="expiry" name="expiry" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY" data-testid="card-expiry" aria-describedby="expiry-error">
+            <span class="field-error" id="expiry-error" data-testid="error-expiry"></span>
+          </div>
+          <div class="field">
+            <label for="cvc">CVC</label>
+            <input type="text" id="cvc" name="cvc" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="123" data-testid="card-cvc" aria-describedby="cvc-error">
+            <span class="field-error" id="cvc-error" data-testid="error-cvc"></span>
+          </div>
+        </div>
+        <div class="step-actions">
+          <!-- no data-testid on purpose: practice role/label locators -->
+          <button type="button" class="btn" data-back="1">Back</button>
+          <button type="submit" class="btn btn-primary" data-testid="payment-next">Next</button>
+        </div>
+      </form>
+
+      <section class="card hidden" data-step="3" data-testid="step-review" aria-labelledby="review-title">
+        <h2 id="review-title">Review your order</h2>
+        <div class="grid-2">
+          <div class="review-section">
+            <div class="review-heading"><h3>Shipping to</h3><button type="button" class="btn-link" data-edit="1" data-testid="edit-shipping" aria-label="Edit shipping">Edit</button></div>
+            <div data-testid="review-shipping"></div>
+          </div>
+          <div class="review-section">
+            <div class="review-heading"><h3>Payment</h3><button type="button" class="btn-link" data-edit="2" data-testid="edit-payment" aria-label="Edit payment">Edit</button></div>
+            <div data-testid="review-payment"></div>
+          </div>
+        </div>
+        <div class="review-section">
+          <h3>Items</h3>
+          <ul class="review-list" data-testid="review-items"></ul>
+        </div>
+        <div class="review-section" data-testid="review-totals"></div>
+        <div class="alert alert-error hidden" role="alert" data-testid="order-error"></div>
+        <div class="step-actions">
+          <!-- no data-testid on purpose: practice role/label locators -->
+          <button type="button" class="btn" data-back="2">Back</button>
+          <button type="button" class="btn btn-primary" data-testid="place-order">
+            <span class="spinner hidden" aria-hidden="true" data-testid="place-order-spinner"></span>
+            <span class="label">Place order</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card confirmation hidden" data-testid="order-confirmation" aria-live="polite">
+      <h2>Thank you for your order!</h2>
+      <p>Your order number is</p>
+      <p class="order-number" data-testid="order-number"></p>
+      <p>Total paid: <strong data-testid="order-total"></strong></p>
+      <!-- no data-testid on purpose: practice role/label locators -->
+      <a class="btn btn-primary" href="/products">Back to products</a>
+    </section>
+  </main>
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

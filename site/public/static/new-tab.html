@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New tab · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1 data-testid="new-tab-heading">New tab opened</h1>
+    <p class="page-intro">This page opened in a new tab or window. Your test has to switch to it to read it.</p>
+    <p>Opened at: <strong data-testid="new-tab-time"></strong></p>
+    <p><a href="/dynamic">Back to Dynamic Elements</a></p>
+  </main>
+  <script>
+    document.querySelector('[data-testid="new-tab-time"]').textContent = new Date().toLocaleTimeString();
+  </script>
+</body>
+</html>

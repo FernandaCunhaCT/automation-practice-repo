@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Automation Playground</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="dashboard">
+  <header id="app-header"></header>
+  <main class="container">
+    <h1 data-testid="welcome-message">Welcome!</h1>
+    <p class="page-intro">This site exists so you can practice test automation. Pick a page below.</p>
+
+    <section class="grid" style="margin-bottom: 24px;" aria-label="Your stats">
+      <div class="card">
+        <div class="stat" data-testid="stat-cart">–</div>
+        <div class="stat-label">Items in cart</div>
+      </div>
+      <div class="card">
+        <div class="stat" data-testid="stat-todos">–</div>
+        <div class="stat-label">Open to-dos</div>
+      </div>
+      <div class="card">
+        <div class="stat" data-testid="stat-orders">–</div>
+        <div class="stat-label">Orders placed</div>
+      </div>
+    </section>
+
+    <h2>Practice areas</h2>
+    <section class="grid" data-testid="practice-areas">
+      <a class="card" href="/forms" style="text-decoration:none;color:inherit">
+        <h3>📝 Forms</h3><p class="muted">Every kind of input, validation, file upload.</p>
+      </a>
+      <a class="card" href="/products" style="text-decoration:none;color:inherit">
+        <h3>🛍️ Products</h3><p class="muted">Search, filter, sort and page through a table.</p>
+      </a>
+      <a class="card" href="/cart" style="text-decoration:none;color:inherit">
+        <h3>🛒 Cart &amp; Checkout</h3><p class="muted">Quantities, totals and a 3-step checkout.</p>
+      </a>
+      <a class="card" href="/dynamic" style="text-decoration:none;color:inherit">
+        <h3>⚡ Dynamic Elements</h3><p class="muted">Waits, pop-ups, iframes, drag &amp; drop, new tabs.</p>
+      </a>
+      <a class="card" href="/todos" style="text-decoration:none;color:inherit">
+        <h3>✅ To-Do List</h3><p class="muted">Create, edit and delete items, also through the API.</p>
+      </a>
+      <a class="card" href="/profile" style="text-decoration:none;color:inherit">
+        <h3>👤 Profile</h3><p class="muted">Edit details, change password, dark mode.</p>
+      </a>
+    </section>
+
+    <div class="card" style="margin-top: 24px;">
+      <h2>Reset practice data</h2>
+      <p class="muted">Puts all products, carts, to-dos and profiles back to how they started.</p>
+      <button type="button" class="btn btn-danger" data-testid="reset-data-button">Reset all data</button>
+    </div>
+  </main>
+  <div id="toast-container" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
