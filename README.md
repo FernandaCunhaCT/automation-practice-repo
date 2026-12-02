@@ -136,6 +136,9 @@ Open Claude Code in this folder and ask in plain English. For example:
 
 See **[EXERCISES.md](EXERCISES.md)** for a step-by-step list of exercises, from beginner to advanced.
 
+Ready to organize your tests? Paste the prompt in **[prompts/pom-structure.md](prompts/pom-structure.md)**
+to build your first Page Object Model structure.
+
 ---
 
 ## 5. Troubleshooting
