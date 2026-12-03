@@ -19,6 +19,25 @@ test('standard_user can log in and sees a welcome message', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome, Sam Standard!');
 });
 
+test('slow_user sees a loading button, then the dashboard', async ({ page }) => {
+  await page.getByLabel('Username').fill('slow_user');
+  await page.getByLabel('Password', { exact: true }).fill('practice123');
+
+  // The button's text changes from "Log in" to "Logging in…" after the click, so a
+  // locator by its name would stop matching. The test id stays the same the whole time.
+  const loginButton = page.getByTestId('login-button');
+  await loginButton.click();
+
+  // While the server is busy (about 3 seconds for slow_user), the button shows
+  // "Logging in…" (with the single "…" character) and can't be clicked again.
+  await expect(loginButton).toHaveText('Logging in…');
+  await expect(loginButton).toBeDisabled();
+
+  // expect() waits up to 5 seconds by default, which is longer than the 3-second
+  // delay, so no manual waiting is needed here either.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome, Sly Slow!');
+});
+
 test('shows an error when the username is empty', async ({ page }) => {
   // Leave Username empty on purpose and only fill in the password.
   await page.getByLabel('Password', { exact: true }).fill('practice123');
