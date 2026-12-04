@@ -59,6 +59,34 @@ test('after logging out, /todos sends you back to the login page', async ({ page
   await expect(page.getByRole('button', { name: 'Log in' })).toBeVisible();
 });
 
+test('the Show button reveals and hides the password', async ({ page }) => {
+  const passwordField = page.getByLabel('Password', { exact: true });
+  // The button's text changes between "Show" and "Hide", so we use its test id,
+  // which stays the same.
+  const toggleButton = page.getByTestId('toggle-password');
+
+  await passwordField.fill('practice123');
+
+  // At the start the password is hidden: the browser shows dots because the
+  // field's type is "password".
+  await expect(passwordField).toHaveAttribute('type', 'password');
+  await expect(toggleButton).toHaveText('Show');
+
+  // Click Show: the field becomes a normal text field, so the password is readable,
+  // and the button now offers to hide it again.
+  await toggleButton.click();
+  await expect(passwordField).toHaveAttribute('type', 'text');
+  await expect(toggleButton).toHaveText('Hide');
+
+  // Click Hide: back to dots.
+  await toggleButton.click();
+  await expect(passwordField).toHaveAttribute('type', 'password');
+  await expect(toggleButton).toHaveText('Show');
+
+  // Showing and hiding must not change what was typed.
+  await expect(passwordField).toHaveValue('practice123');
+});
+
 test('shows an error when the username is empty', async ({ page }) => {
   // Leave Username empty on purpose and only fill in the password.
   await page.getByLabel('Password', { exact: true }).fill('practice123');
