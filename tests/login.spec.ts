@@ -38,6 +38,27 @@ test('slow_user sees a loading button, then the dashboard', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome, Sly Slow!');
 });
 
+test('after logging out, /todos sends you back to the login page', async ({ page }) => {
+  // Log in first, and wait for the dashboard so we know the login really worked.
+  await page.getByLabel('Username').fill('standard_user');
+  await page.getByLabel('Password', { exact: true }).fill('practice123');
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome, Sam Standard!');
+
+  // Click Logout in the header. The site shows a confirmation on the login page.
+  await page.getByRole('button', { name: 'Logout' }).click();
+  await expect(page.getByText('You have been logged out.')).toBeVisible();
+
+  // Now try to open a page that needs a login, by typing its address directly.
+  await page.goto('/todos');
+
+  // The site sends us to the login page. "next=%2Ftodos" in the address is how the site
+  // remembers where we wanted to go ("%2F" is the code for "/"), so it can send us back
+  // there after we log in again.
+  await expect(page).toHaveURL(/\/login\?next=%2Ftodos$/);
+  await expect(page.getByRole('button', { name: 'Log in' })).toBeVisible();
+});
+
 test('shows an error when the username is empty', async ({ page }) => {
   // Leave Username empty on purpose and only fill in the password.
   await page.getByLabel('Password', { exact: true }).fill('practice123');
