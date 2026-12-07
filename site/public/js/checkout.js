@@ -99,6 +99,9 @@
       .join('');
     $('review-totals').innerHTML = [
       totalRow('Subtotal', 'review-subtotal', App.formatPrice(cart.subtotal)),
+      ...(cart.discount > 0
+        ? [totalRow(`Discount (${App.escapeHtml(cart.promoCode)})`, 'review-discount', `-${App.formatPrice(cart.discount)}`)]
+        : []),
       totalRow('Shipping', 'review-shipping-cost', cart.shipping === 0 ? 'FREE' : App.formatPrice(cart.shipping)),
       totalRow('Tax (8%)', 'review-tax', App.formatPrice(cart.tax)),
       `<div class="summary-row summary-total"><span>Total</span><span data-testid="review-total">${App.formatPrice(cart.total)}</span></div>`,

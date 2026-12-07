@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getState } from '../store.js';
 import { CATEGORIES, TAX_RATE, SHIPPING_FLAT, FREE_SHIPPING_OVER } from '../seed.js';
+import { logger } from '../logger.js';
 
 export const shopRoutes = Router();
 
@@ -43,22 +44,69 @@ shopRoutes.get('/products/:id', (req, res) => {
   res.json({ product });
 });
 
+// Promo codes (PLAY-101). Each code says how big its discount is and when it may be used.
+const PROMO_CODES = {
+  SAVE10: { discount: (subtotal) => subtotal * 0.1 },
+  WELCOME5: { discount: () => 5, minSubtotal: 25 },
+  FREESHIP: { discount: () => 0, freeShipping: true },
+  EXPIRED20: { expired: true },
+};
+
+function normalizeCode(code) {
+  return String(code ?? '').trim().toUpperCase();
+}
+
+// Returns an error message when `code` cannot be used with this subtotal, or '' when it can.
+function promoError(code, subtotal) {
+  const promo = PROMO_CODES[code];
+  if (!code) return 'Please enter a promo code.';
+  if (!promo) return 'Promo code not found.';
+  if (promo.expired) return 'This promo code has expired.';
+  if (subtotal === 0) return 'Your cart is empty.';
+  if (promo.minSubtotal && subtotal < promo.minSubtotal) {
+    return `This code needs a subtotal of at least $${promo.minSubtotal.toFixed(2)}.`;
+  }
+  return '';
+}
+
 function cartSummary(username) {
-  const { carts, products } = getState();
+  const { carts, products, promoCodes } = getState();
   const lines = carts[username].map((line) => {
     const product = products.find((p) => p.id === line.productId);
     return { ...line, name: product.name, price: product.price, lineTotal: round(product.price * line.quantity) };
   });
   const subtotal = round(lines.reduce((sum, line) => sum + line.lineTotal, 0));
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
-  const tax = round(subtotal * TAX_RATE);
+
+  // Drop the applied code when the cart no longer meets its rule (e.g. quantity lowered, cart emptied).
+  let promoMessage = '';
+  const applied = promoCodes[username];
+  if (applied && promoError(applied, subtotal)) {
+    promoCodes[username] = null;
+    const promo = PROMO_CODES[applied];
+    if (subtotal > 0 && promo?.minSubtotal) {
+      promoMessage = `${applied} was removed: subtotal is below $${promo.minSubtotal.toFixed(2)}.`;
+    }
+    logger.info(`promo code ${applied} removed for ${username}`);
+  }
+  const promoCode = promoCodes[username];
+  const promo = promoCode ? PROMO_CODES[promoCode] : null;
+
+  const discount = promo ? round(Math.min(promo.discount(subtotal), subtotal)) : 0;
+  const freeShipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER || Boolean(promo?.freeShipping);
+  const shipping = freeShipping ? 0 : SHIPPING_FLAT;
+  // Tax and total are based on the price after the discount (PLAY-101).
+  const discountedSubtotal = round(subtotal - discount);
+  const tax = round(discountedSubtotal * TAX_RATE);
   return {
     items: lines,
     count: lines.reduce((sum, line) => sum + line.quantity, 0),
     subtotal,
+    promoCode,
+    discount,
     shipping,
     tax,
-    total: round(subtotal + shipping + tax),
+    total: round(discountedSubtotal + shipping + tax),
+    ...(promoMessage && { promoMessage }),
   };
 }
 
@@ -67,6 +115,27 @@ function round(value) {
 }
 
 shopRoutes.get('/cart', (req, res) => {
+  res.json(cartSummary(req.user.username));
+});
+
+// POST /api/cart/promo { code } – apply a promo code (replaces any code already applied)
+// Defined before /cart/:productId so "promo" is not read as a product id.
+shopRoutes.post('/cart/promo', (req, res) => {
+  const username = req.user.username;
+  const code = normalizeCode(req.body?.code);
+  const error = promoError(code, cartSummary(username).subtotal);
+  if (error) {
+    res.status(code && !PROMO_CODES[code] ? 404 : 400).json({ error });
+    return;
+  }
+  getState().promoCodes[username] = code;
+  logger.info(`promo code ${code} applied for ${username}`);
+  res.json({ ...cartSummary(username), message: `Promo code ${code} applied` });
+});
+
+// DELETE /api/cart/promo – remove the applied promo code
+shopRoutes.delete('/cart/promo', (req, res) => {
+  getState().promoCodes[req.user.username] = null;
   res.json(cartSummary(req.user.username));
 });
 
@@ -152,6 +221,7 @@ shopRoutes.post('/orders', (req, res) => {
     state.products.find((p) => p.id === line.productId).stock -= line.quantity;
   }
   state.carts[req.user.username] = [];
+  state.promoCodes[req.user.username] = null; // a code is used once, with this order
   res.status(201).json({ order });
 });
 
