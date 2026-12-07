@@ -168,3 +168,44 @@ test('submitting the empty form shows an error for each required field', async (
     'Please fix the highlighted fields. (Email, Terms)',
   );
 });
+
+test('uploads a profile picture made inside the test', async ({ page }) => {
+  const fileInput = page.getByLabel('Profile picture');
+  const fileInfo = page.getByTestId('file-info');
+
+  // Before choosing a file, the page says so.
+  await expect(fileInfo).toHaveText('No file selected');
+
+  // We create the "picture" in memory instead of keeping an image file in the repo.
+  // Buffer.alloc(2048) makes exactly 2048 bytes, so we know which size the page should show.
+  // The content doesn't need to be a real image: the site only reads the name and size.
+  await fileInput.setInputFiles({
+    name: 'my-avatar.png',
+    mimeType: 'image/png',
+    buffer: Buffer.alloc(2048),
+  });
+
+  // The page shows the file name and its size. 2048 bytes = 2 KB, shown as "2.0 KB".
+  await expect(fileInfo).toHaveText('my-avatar.png (2.0 KB)');
+
+  // Removing the file: an empty list means "no file chosen".
+  await fileInput.setInputFiles([]);
+  await expect(fileInfo).toHaveText('No file selected');
+
+  // Choose a tiny file again (5 bytes: the letters of "hello"), so we also see the "B" (bytes) format.
+  await fileInput.setInputFiles({
+    name: 'tiny.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('hello'),
+  });
+  await expect(fileInfo).toHaveText('tiny.png (5 B)');
+
+  // Fill only the required fields, so the form can be submitted.
+  await page.getByLabel('Full name').fill('Ana Tester');
+  await page.getByRole('textbox', { name: 'Email' }).fill('ana@example.test');
+  await page.getByRole('checkbox', { name: 'I accept the terms and conditions' }).check();
+  await page.getByRole('button', { name: 'Submit' }).click();
+
+  // Only the file NAME is sent to the server, so that is what the result table shows.
+  await expect(page.getByTestId('result-profile-picture')).toHaveText('tiny.png');
+});
