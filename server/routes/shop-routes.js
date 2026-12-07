@@ -94,7 +94,9 @@ function cartSummary(username) {
   const discount = promo ? round(Math.min(promo.discount(subtotal), subtotal)) : 0;
   const freeShipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER || Boolean(promo?.freeShipping);
   const shipping = freeShipping ? 0 : SHIPPING_FLAT;
-  const tax = round(subtotal * TAX_RATE);
+  // Tax and total are based on the price after the discount (PLAY-101).
+  const discountedSubtotal = round(subtotal - discount);
+  const tax = round(discountedSubtotal * TAX_RATE);
   return {
     items: lines,
     count: lines.reduce((sum, line) => sum + line.quantity, 0),
@@ -103,7 +105,7 @@ function cartSummary(username) {
     discount,
     shipping,
     tax,
-    total: round(subtotal - discount + shipping + tax),
+    total: round(discountedSubtotal + shipping + tax),
     ...(promoMessage && { promoMessage }),
   };
 }
