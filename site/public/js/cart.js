@@ -13,6 +13,14 @@
     modalText: document.querySelector('[data-testid="remove-modal-text"]'),
     confirm: document.querySelector('[data-testid="remove-confirm"]'),
     cancel: document.getElementById('remove-cancel'),
+    discountRow: document.getElementById('discount-row'),
+    promoSection: document.querySelector('[data-testid="promo-section"]'),
+    promoForm: document.getElementById('promo-form'),
+    promoInput: document.querySelector('[data-testid="promo-input"]'),
+    promoError: document.querySelector('[data-testid="promo-error"]'),
+    promoAppliedBox: document.getElementById('promo-applied-box'),
+    promoApplied: document.querySelector('[data-testid="promo-applied"]'),
+    promoRemove: document.getElementById('promo-remove'),
   };
 
   let cart = null; // last good cart from the server (used to revert bad edits)
@@ -44,13 +52,64 @@
     const isEmpty = data.items.length === 0;
     setText('summary-items', String(data.count));
     setText('summary-subtotal', App.formatPrice(data.subtotal));
+    el.discountRow.classList.toggle('hidden', !(data.discount > 0));
+    setText('summary-discount', `-${App.formatPrice(data.discount)}`);
     setText('summary-shipping', data.shipping === 0 && !isEmpty ? 'FREE' : App.formatPrice(data.shipping));
     setText('summary-tax', App.formatPrice(data.tax));
     setText('summary-total', App.formatPrice(data.total));
     const missing = FREE_SHIPPING_OVER - data.subtotal;
-    el.hint.classList.toggle('hidden', isEmpty || missing <= 0);
+    // The hint is only useful while shipping still costs something.
+    el.hint.classList.toggle('hidden', isEmpty || missing <= 0 || data.shipping === 0);
     el.hint.textContent = missing > 0 ? `Add ${App.formatPrice(missing)} more for free shipping` : '';
     el.checkout.disabled = isEmpty;
+    renderPromo(data);
+  }
+
+  // Promo code box: an input + Apply button, or "<CODE> applied" + Remove once a code is active.
+  function renderPromo(data) {
+    const hasCode = Boolean(data.promoCode);
+    el.promoSection.classList.toggle('hidden', data.items.length === 0);
+    el.promoForm.classList.toggle('hidden', hasCode);
+    el.promoAppliedBox.classList.toggle('hidden', !hasCode);
+    el.promoApplied.textContent = hasCode ? `${data.promoCode} applied` : '';
+    if (data.promoMessage) App.toast(data.promoMessage, 'error');
+  }
+
+  function showPromoError(message) {
+    el.promoError.textContent = message;
+    el.promoInput.classList.toggle('invalid', Boolean(message));
+    el.promoInput.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  async function applyPromo(event) {
+    event.preventDefault();
+    const code = el.promoInput.value;
+    if (!code.trim()) {
+      showPromoError('Please enter a promo code.');
+      el.promoInput.focus();
+      return;
+    }
+    try {
+      const data = await App.api('POST', '/api/cart/promo', { code });
+      showPromoError('');
+      el.promoInput.value = '';
+      render(data);
+      App.toast(data.message);
+      el.promoRemove.focus();
+    } catch (error) {
+      showPromoError(error.message);
+      el.promoInput.focus();
+    }
+  }
+
+  async function removePromo() {
+    try {
+      render(await App.api('DELETE', '/api/cart/promo'));
+      App.toast('Promo code removed');
+      el.promoInput.focus();
+    } catch (error) {
+      App.toast(error.message, 'error');
+    }
   }
 
   function render(data) {
@@ -120,6 +179,8 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !el.modal.classList.contains('hidden')) closeModal();
   });
+  el.promoForm.addEventListener('submit', applyPromo);
+  el.promoRemove.addEventListener('click', removePromo);
   el.checkout.addEventListener('click', () => {
     window.location.href = '/checkout';
   });

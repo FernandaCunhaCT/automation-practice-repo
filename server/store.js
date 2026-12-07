@@ -17,6 +17,7 @@ export function reset() {
     products: structuredClone(PRODUCTS),
     todos: {},
     carts: {},
+    promoCodes: {}, // applied promo code per user (or null)
     orders: [],
     nextTodoId: 1,
     nextOrderNumber: 1001,
@@ -28,6 +29,7 @@ export function reset() {
       createdAt: new Date().toISOString(),
     }));
     state.carts[user.username] = [];
+    state.promoCodes[user.username] = null;
   }
 }
 

@@ -44,10 +44,29 @@
         <h2 id="summary-title">Order summary</h2>
         <div class="summary-row"><span>Items</span><span data-testid="summary-items">0</span></div>
         <div class="summary-row"><span>Subtotal</span><span data-testid="summary-subtotal">$0.00</span></div>
+        <div class="summary-row hidden" id="discount-row"><span>Discount</span><span data-testid="summary-discount">-$0.00</span></div>
         <div class="summary-row"><span>Shipping</span><span data-testid="summary-shipping">$0.00</span></div>
         <div class="summary-row"><span>Tax (8%)</span><span data-testid="summary-tax">$0.00</span></div>
         <div class="summary-row summary-total"><span>Total</span><span data-testid="summary-total">$0.00</span></div>
         <p class="alert alert-info free-shipping-hint hidden" data-testid="free-shipping-hint"></p>
+
+        <div class="promo" data-testid="promo-section">
+          <form class="field" id="promo-form" novalidate>
+            <label for="promo-input">Promo code</label>
+            <div class="promo-row">
+              <input type="text" id="promo-input" name="code" autocomplete="off" data-testid="promo-input"
+                aria-describedby="promo-error">
+              <button type="submit" class="btn" data-testid="promo-apply">Apply</button>
+            </div>
+            <p class="field-error" id="promo-error" data-testid="promo-error" role="alert"></p>
+          </form>
+          <div class="promo-row hidden" id="promo-applied-box">
+            <span class="promo-applied" data-testid="promo-applied"></span>
+            <!-- no data-testid on purpose: practice role/label locators -->
+            <button type="button" class="btn btn-small" id="promo-remove">Remove</button>
+          </div>
+        </div>
+
         <div class="summary-actions">
           <button type="button" class="btn btn-primary" data-testid="checkout-button" disabled>Proceed to checkout</button>
           <!-- no data-testid on purpose: practice role/label locators -->

@@ -33,6 +33,10 @@
 .summary-total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; font-weight: 700; font-size: 1.1rem; }
 .summary-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .free-shipping-hint { font-size: 0.9rem; margin: 10px 0 0; }
+.promo { margin-top: 14px; }
+.promo .field { margin-bottom: 0; }
+.promo-row { display: flex; gap: 8px; align-items: center; }
+.promo-applied { flex: 1; font-weight: 600; color: var(--success); }
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
 
 /* ---------- Checkout ---------- */
