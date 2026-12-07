@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+// The other test files start already logged in (see tests/auth.setup.ts). These tests are
+// ABOUT logging in, so they must start logged OUT. An empty storageState means
+// "no cookies, nothing saved": a brand-new visitor.
+// It also keeps the Logout test below from ending the shared login the other files use.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 // Runs before every test in this file, so each test starts on a fresh login page.
 test.beforeEach(async ({ page }) => {
   await page.goto('/login');

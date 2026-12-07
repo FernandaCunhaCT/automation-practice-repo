@@ -1,12 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  // /forms is only shown to logged-in users. Logging in through the API is much faster
-  // than filling in the login page, and the login itself is already tested in login.spec.ts.
-  // page.request shares cookies with the page, so the browser is logged in too.
-  await page.request.post('/api/login', {
-    data: { username: 'standard_user', password: 'practice123' },
-  });
+  // /forms is only shown to logged-in users. We don't log in here: tests/auth.setup.ts
+  // logged in once as standard_user, and playwright.config.ts loads that saved login
+  // (storageState) into every test, so the page opens already logged in.
   await page.goto('/forms');
 });
 
