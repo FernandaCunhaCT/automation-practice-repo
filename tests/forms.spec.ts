@@ -85,3 +85,86 @@ test('fills every field, submits, and shows each value in the result table', asy
   await expect(page.getByTestId('result-form-source')).toHaveText('forms-playground');
   await expect(page.getByTestId('result-terms')).toHaveText('Yes');
 });
+
+test('getByLabel("Email") finds two elements, so we have to be more specific', async ({ page }) => {
+  // getByLabel looks for labels that CONTAIN the text, ignoring upper/lower case.
+  // Two labels on this page contain "Email":
+  //   1. "Email *"  -> the email text box
+  //   2. "Email"    -> the radio button under "Favorite contact method"
+  await expect(page.getByLabel('Email')).toHaveCount(2);
+
+  // Fix 1: exact: true means the whole label must match, letter for letter.
+  await expect(page.getByLabel('Email *', { exact: true })).toHaveAttribute('type', 'email');
+  await expect(page.getByLabel('Email', { exact: true })).toHaveAttribute('type', 'radio');
+
+  // Fix 2: getByRole says which KIND of element you want, plus its name.
+  await expect(page.getByRole('textbox', { name: 'Email' })).toHaveCount(1);
+  await expect(page.getByRole('radio', { name: 'Email' })).toHaveCount(1);
+});
+
+test('the Reset button clears the Bio and the other fields', async ({ page }) => {
+  // Bio has no data-testid on purpose. getByLabel finds it by its <label>, just like
+  // a person reading the form would.
+  const bio = page.getByLabel('Bio');
+  // Reset has no data-testid either. getByRole finds "a button whose name is Reset".
+  const resetButton = page.getByRole('button', { name: 'Reset' });
+
+  // Type something in a few fields so there is something to reset.
+  await bio.fill('Hello!');
+  await page.getByRole('textbox', { name: 'Email' }).fill('ana@example.test');
+  await page.getByRole('radio', { name: 'SMS' }).check();
+
+  // The counter under Bio counts the characters as you type: "Hello!" has 6.
+  await expect(page.getByTestId('bio-counter')).toHaveText('6 / 200');
+
+  await resetButton.click();
+
+  // Everything goes back to how the page started.
+  await expect(bio).toHaveValue('');
+  await expect(page.getByTestId('bio-counter')).toHaveText('0 / 200');
+  await expect(page.getByRole('textbox', { name: 'Email' })).toHaveValue('');
+  // "Email" is the contact method that is selected when the page first opens.
+  await expect(page.getByRole('radio', { name: 'Email' })).toBeChecked();
+  // The site also shows a short pop-up message (a "toast").
+  await expect(page.getByText('Form was reset.')).toBeVisible();
+});
+
+test('submitting the empty form shows an error for each required field', async ({ page }) => {
+  const submitButton = page.getByRole('button', { name: 'Submit' });
+  const fullNameError = page.getByTestId('full-name-error');
+  const emailError = page.getByTestId('email-error');
+  const termsError = page.getByTestId('terms-error');
+
+  // Click Submit without filling anything in.
+  await submitButton.click();
+
+  // The three required fields (the ones marked with *) each show their own message.
+  await expect(fullNameError).toHaveText('Full name is required.');
+  await expect(emailError).toHaveText('Email is required.');
+  await expect(termsError).toHaveText('You must accept the terms.');
+  // A summary box at the top lists the same three fields.
+  await expect(page.getByTestId('form-error-summary')).toHaveText(
+    'Please fix the highlighted fields. (Full name, Email, Terms)',
+  );
+  // aria-invalid tells screen readers which field is wrong. Checking it makes sure
+  // the error is not only shown in red, but also announced.
+  await expect(page.getByLabel('Full name')).toHaveAttribute('aria-invalid', 'true');
+  // The form did NOT go through: the result panel stays hidden.
+  await expect(page.getByTestId('result-panel')).toBeHidden();
+
+  // Now fix only one field and submit again.
+  // The errors are checked again on every Submit (not while typing), so we must click Submit.
+  await page.getByLabel('Full name').fill('Ana Tester');
+  await submitButton.click();
+
+  // Full name's error is gone. toBeEmpty means the error box has no text left.
+  await expect(fullNameError).toBeEmpty();
+  await expect(page.getByLabel('Full name')).not.toHaveAttribute('aria-invalid');
+  // The two fields we did not fix still show their errors.
+  await expect(emailError).toHaveText('Email is required.');
+  await expect(termsError).toHaveText('You must accept the terms.');
+  // And the summary no longer mentions Full name.
+  await expect(page.getByTestId('form-error-summary')).toHaveText(
+    'Please fix the highlighted fields. (Email, Terms)',
+  );
+});
